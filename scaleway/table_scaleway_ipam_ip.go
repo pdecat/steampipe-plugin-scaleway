@@ -229,7 +229,7 @@ func listIPAMIPs(ctx context.Context, d *plugin.QueryData, _ *plugin.HydrateData
 	var count int
 
 	for {
-		resp, err := ipamApi.ListIPs(req)
+		resp, err := ipamApi.ListIPs(req, scw.WithContext(ctx))
 		if err != nil {
 			plugin.Logger(ctx).Error("scaleway_ipam_ip.listIPAMIPs", "query_error", err)
 			return nil, err
@@ -293,7 +293,7 @@ func getIPAMIP(ctx context.Context, d *plugin.QueryData, _ *plugin.HydrateData) 
 	data, err := ipamApi.GetIP(&ipam.GetIPRequest{
 		IPID:   id,
 		Region: parseRegionData,
-	})
+	}, scw.WithContext(ctx))
 	if err != nil {
 		plugin.Logger(ctx).Error("scaleway_ipam_ip.getIPAMIP", "query_error", err)
 		if is404Error(err) {
